@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html class="light scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Interactive Storytelling Portfolio Landing Page</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<style type="text/tailwindcss">
+        @keyframes gradient-xy {
+            0%, 100% {
+                background-size: 400% 400%;
+                background-position: 0% 0%;
+            }
+            50% {
+                background-size: 200% 200%;
+                background-position: 100% 100%;
+            }
+        }
+        .animate-gradient-xy {
+            animation: gradient-xy 15s ease infinite;
+        }
+        .neon-glow {
+            box-shadow: 0 0 10px rgba(13, 204, 242, 0.3), 0 0 20px rgba(13, 204, 242, 0.15);
+        }
+        .dark .neon-glow {
+            box-shadow: 0 0 10px rgba(13, 204, 242, 0.5), 0 0 20px rgba(13, 204, 242, 0.3);
+        }
+        .neon-glow-primary {
+            box-shadow: 0 0 15px rgba(236, 72, 153, 0.4), 0 0 30px rgba(236, 72, 153, 0.2);
+        }
+        .dark .neon-glow-primary {
+            box-shadow: 0 0 15px rgba(236, 72, 153, 0.6), 0 0 30px rgba(236, 72, 153, 0.4);
+        }
+        .neon-border {
+            box-shadow: 0 0 5px rgba(13, 204, 242, 0.2) inset, 0 0 5px rgba(13, 204, 242, 0.2);
+        }
+        .dark .neon-border {
+            box-shadow: 0 0 5px rgba(13, 204, 242, 0.4) inset, 0 0 5px rgba(13, 204, 242, 0.4);
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+        }
+        .dark .glass-card {
+            background: rgba(11, 12, 16, 0.4);
+            border: 1px solid rgba(13, 204, 242, 0.2);
+            box-shadow: none;
+        }
+        .magnetic-btn {
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .magnetic-btn:hover {
+            transform: scale(1.05) translateY(-2px);
+        }
+        .parallax-bg {
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+        .section-slide {
+            height: 100vh;
+            scroll-snap-align: start;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem 1rem;}
+        html {
+            scroll-behavior: smooth;
+        }
+        .cursor-glow {
+            background: radial-gradient(600px circle at center, rgba(13, 204, 242, 0.05), transparent 40%);
+        }
+        .dark .cursor-glow {
+            background: radial-gradient(600px circle at center, rgba(13, 204, 242, 0.15), transparent 40%);
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#0dccf2",
+                        "secondary": "#ec4899",
+                        "background-light": "#f4f1ea",
+                        "background-dark": "#0b0c10",
+                        "text-primary-light": "#1e293b",
+                    },
+                    fontFamily: {
+                        "sans": ["Inter", "sans-serif"],
+                        "serif": ["Playfair Display", "serif"],
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-sans text-text-primary-light dark:text-slate-100 overflow-hidden transition-colors duration-300">
+<div class="fixed inset-0 z-[-1] bg-gradient-to-br from-[#e8e4db] via-[#f4f1ea] to-[#dfdcd5] dark:from-[#1a0b2e] dark:via-[#0b0c10] dark:to-[#0a192f] animate-gradient-xy transition-colors duration-300"></div>
+<div class="fixed top-20 left-10 w-64 h-64 bg-secondary/10 dark:bg-secondary/20 rounded-full blur-[100px] -z-10 pointer-events-none"></div>
+<div class="fixed bottom-20 right-10 w-96 h-96 bg-primary/10 dark:bg-primary/20 rounded-full blur-[120px] -z-10 pointer-events-none"></div>
+<header class="fixed top-0 w-full z-50 flex items-center justify-between whitespace-nowrap border-b border-solid border-slate-200 dark:border-primary/30 bg-white/60 dark:bg-[#0b0c10]/60 backdrop-blur-xl px-10 py-4 lg:px-20 xl:px-40 neon-border transition-all duration-300 transform translate-y-0" id="main-header">
+<div class="flex items-center gap-4 text-text-primary-light dark:text-slate-100">
+<div class="size-6 text-primary">
+<svg fill="none" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path d="M42.4379 44C42.4379 44 36.0744 33.9038 41.1692 24C46.8624 12.9336 42.2078 4 42.2078 4L7.01134 4C7.01134 4 11.6577 12.932 5.96912 23.9969C0.876273 33.9029 7.27094 44 7.27094 44L42.4379 44Z" fill="url(#gradient)"></path>
+<defs>
+<linearGradient id="gradient" x1="0%" x2="100%" y1="0%" y2="100%">
+<stop offset="0%" stop-color="#0dccf2"></stop>
+<stop offset="100%" stop-color="#ec4899"></stop>
+</linearGradient>
+</defs>
+</svg>
+</div>
+<h2 class="text-xl font-serif font-bold leading-tight tracking-[-0.015em] bg-clip-text text-transparent bg-gradient-to-r from-primary to-secondary">Logo</h2>
+</div>
+<div class="hidden md:flex flex-1 justify-center gap-8">
+<a class="text-sm font-medium leading-normal hover:text-primary transition-colors hover:drop-shadow-[0_0_8px_rgba(13,204,242,0.4)] dark:hover:drop-shadow-[0_0_8px_rgba(13,204,242,0.8)]" href="#about">About</a>
+<a class="text-sm font-medium leading-normal hover:text-primary transition-colors hover:drop-shadow-[0_0_8px_rgba(13,204,242,0.4)] dark:hover:drop-shadow-[0_0_8px_rgba(13,204,242,0.8)]" href="#process">Process</a>
+<a class="text-sm font-medium leading-normal hover:text-primary transition-colors hover:drop-shadow-[0_0_8px_rgba(13,204,242,0.4)] dark:hover:drop-shadow-[0_0_8px_rgba(13,204,242,0.8)]" href="#work">Work</a>
+<a class="text-sm font-medium leading-normal hover:text-primary transition-colors hover:drop-shadow-[0_0_8px_rgba(13,204,242,0.4)] dark:hover:drop-shadow-[0_0_8px_rgba(13,204,242,0.8)]" href="#contact">Contact</a>
+</div>
+<div class="flex justify-end gap-4 items-center">
+<button class="w-10 h-10 rounded-full glass-card flex items-center justify-center text-slate-600 dark:text-slate-300 hover:text-primary dark:hover:text-primary transition-colors" onclick="document.documentElement.classList.toggle('dark')">
+<span class="material-symbols-outlined dark:hidden">dark_mode</span>
+<span class="material-symbols-outlined hidden dark:block">light_mode</span>
+</button>
+<a class="magnetic-btn flex min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-6 border border-slate-300 dark:border-primary/50 glass-card text-text-primary-light dark:text-slate-100 text-sm font-bold leading-normal hover:bg-slate-100 dark:hover:bg-primary/20 transition-all shadow-sm dark:shadow-[0_0_10px_rgba(13,204,242,0.2)]" href="#contact">
+<span class="truncate">Contact Me</span>
+</a>
+</div>
+</header>
+<main class="relative w-full h-screen overflow-y-auto snap-y snap-mandatory scroll-smooth" onscroll="
+    var currentScroll = this.scrollTop;
+    var hdr = document.getElementById('main-header');
+    if (currentScroll &gt; (this.lastScroll || 0) &amp;&amp; currentScroll &gt; 50) {
+        hdr.style.transform = 'translateY(-100%)';
+    } else {
+        hdr.style.transform = 'translateY(0)';
+    }
+    this.lastScroll = currentScroll;
+">
+<section class="section-slide px-4 md:px-10 lg:px-20 xl:px-40 relative" id="hero">
+<div class="flex flex-col-reverse lg:flex-row items-center gap-12 lg:gap-20 w-full max-w-7xl">
+<div class="flex flex-col gap-8 flex-1 relative z-10">
+<div class="flex flex-col gap-6 text-left">
+<h1 class="font-serif text-5xl md:text-6xl lg:text-7xl font-black leading-tight tracking-[-0.02em] text-text-primary-light dark:text-slate-100">
+                        Halo, saya [Nama]. Saya merancang pengalaman digital yang indah.
+                    </h1>
+<h2 class="text-lg md:text-xl font-normal leading-relaxed text-slate-700 dark:text-slate-300 max-w-2xl glass-card p-5 rounded-xl border border-white/40 dark:border-primary/20">
+                        UI/UX Designer &amp; Web Developer crafting beautiful and functional digital experiences that connect with users.
+                    </h2>
+</div>
+<div class="flex gap-4 mt-4">
+<a class="magnetic-btn flex min-w-[140px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-14 px-8 bg-gradient-to-r from-secondary to-primary text-white text-base font-bold leading-normal hover:opacity-90 transition-all neon-glow-primary shadow-lg" href="#work">
+<span class="truncate">View Projects</span>
+</a>
+</div>
+</div>
+<div class="flex-1 w-full max-w-lg lg:max-w-none relative">
+<div class="absolute inset-0 bg-gradient-to-tr from-primary/20 to-secondary/20 dark:from-primary/30 dark:to-secondary/30 rounded-2xl blur-xl animate-pulse"></div>
+<div class="relative w-full bg-center bg-no-repeat aspect-square bg-cover rounded-2xl shadow-xl dark:shadow-2xl neon-glow border border-white/40 dark:border-primary/40 glass-card" data-alt="Abstract 3D digital art element" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBqczTdq1809j5axgW7vO7zqRsIOHvSENiZc8QO3uwOpFL41BXrL9dOHNLoi7Ft9TQIpsOtiE7gReCBqhg-j5ZjnrrAitND_pVCOISTROcELn_UYcDUbmCnh98LeyaAuABvGmsm2Nf9B_Py03Tcb2G5LJMf9xERDcP71QVfQMkZ5wr3Ev-xmtyEgIVC5shvKg60S-A8GDEfkh4BLRfV7lLZ9qzRxxJ9xXhNhuBlibtVo0ALTiLWdKKuiop7C9T7-NudMNdINW7Sar0");'></div>
+</div>
+</div>
+</section>
+<section class="section-slide px-4 md:px-10 lg:px-20 xl:px-40 relative" id="about">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-stretch w-full max-w-7xl h-auto">
+<div class="relative w-full aspect-square md:aspect-auto rounded-2xl overflow-hidden glass-card border border-white/40 dark:border-primary/40 shadow-sm dark:shadow-[0_0_15px_rgba(13,204,242,0.3)] transition-all duration-500 hover:shadow-md dark:hover:shadow-[0_0_25px_rgba(236,72,153,0.5)] flex">
+<div class="absolute inset-0 bg-gradient-to-br from-primary/10 to-secondary/10 dark:from-primary/20 dark:to-secondary/20 z-0"></div>
+<div class="w-full h-full bg-center bg-no-repeat bg-cover z-10" data-alt="Professional headshot of designer" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBr8n5R-wRGwANc27CwbUT1ua9v54vnvhS8lHEYzoAKYx-2brGM2z_cF5_RhsZEYSQ4eDOfgbQTUpwTPIhQ62PrjkVcl3oGd_B5JuQr43d04yYPHeqm1FtV2Mr7vWhhL3tmkD8t0p4WZGAfEctrlki7YD4K92H9RH5EYzriXjkvIgs9NXfAL7qtvsi9b_fC7GClyDjISJXi-AuYl_p06CuZ6u3Yy947yyDGqOHR9eHC20iB-ll7ZlECquQHYaFWYAlg43fCI22FwQY");'></div>
+</div>
+<div class="flex flex-col justify-center gap-6 z-10 glass-card p-8 md:p-12 rounded-2xl border-l-4 border-l-secondary h-full border border-white/40 dark:border-primary/20">
+<h2 class="font-serif text-4xl md:text-5xl font-bold leading-tight text-text-primary-light dark:text-white">About Me</h2>
+<p class="text-slate-700 dark:text-slate-300 text-lg md:text-xl leading-relaxed">
+                    I am a passionate designer and developer with over 5 years of experience creating digital products. I believe in the power of design to solve problems and improve lives. My approach combines aesthetic sensibilities with technical expertise to deliver comprehensive solutions.
+                </p>
+<div>
+<a class="magnetic-btn mt-6 inline-flex min-w-[120px] cursor-pointer items-center justify-center rounded-lg h-12 px-8 border border-secondary text-secondary text-base font-bold hover:bg-secondary/10 dark:hover:bg-secondary/20 hover:shadow-sm dark:hover:shadow-[0_0_15px_rgba(236,72,153,0.4)] transition-all" href="#process">
+<span>Read More</span>
+</a>
+</div>
+</div>
+</div>
+</section>
+<section class="section-slide px-4 md:px-10 lg:px-20 xl:px-40 relative" id="process">
+<div class="w-full max-w-7xl flex flex-col gap-12">
+<div class="flex flex-col gap-4 items-center text-center">
+<h2 class="font-serif text-4xl md:text-5xl font-bold leading-tight text-text-primary-light dark:text-white">
+                    How I Build Interfaces
+                </h2>
+<p class="text-slate-600 dark:text-slate-400 max-w-2xl text-lg md:text-xl">A streamlined approach from concept to reality.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8 relative">
+<div class="hidden md:block absolute top-1/2 left-0 w-full h-0.5 bg-gradient-to-r from-primary/20 via-secondary/50 to-primary/20 -translate-y-1/2 z-0"></div>
+<div class="glass-card rounded-2xl p-10 flex flex-col items-center text-center gap-6 relative z-10 group hover:-translate-y-4 transition-transform duration-500 border border-white/40 dark:border-primary/20">
+<div class="w-24 h-24 rounded-full bg-white dark:bg-[#0b0c10] border-2 border-primary flex items-center justify-center neon-glow group-hover:bg-primary/10 dark:group-hover:bg-primary/20 transition-colors">
+<span class="material-symbols-outlined text-4xl text-primary drop-shadow-[0_0_4px_rgba(13,204,242,0.4)] dark:drop-shadow-[0_0_8px_rgba(13,204,242,0.8)]">design_services</span>
+</div>
+<div>
+<h3 class="font-serif text-2xl font-bold text-text-primary-light dark:text-slate-100 mb-3">1. Design</h3>
+<p class="text-slate-600 dark:text-slate-400 text-base">Wireframes, prototyping, and high-fidelity UI design focusing on user experience.</p>
+</div>
+</div>
+<div class="glass-card rounded-2xl p-10 flex flex-col items-center text-center gap-6 relative z-10 group hover:-translate-y-4 transition-transform duration-500 delay-100 border border-white/40 dark:border-primary/20">
+<div class="w-24 h-24 rounded-full bg-white dark:bg-[#0b0c10] border-2 border-secondary flex items-center justify-center shadow-sm dark:shadow-[0_0_15px_rgba(236,72,153,0.5)] group-hover:bg-secondary/10 dark:group-hover:bg-secondary/20 transition-colors">
+<span class="material-symbols-outlined text-4xl text-secondary drop-shadow-[0_0_4px_rgba(236,72,153,0.4)] dark:drop-shadow-[0_0_8px_rgba(236,72,153,0.8)]">code_blocks</span>
+</div>
+<div>
+<h3 class="font-serif text-2xl font-bold text-text-primary-light dark:text-slate-100 mb-3">2. Code</h3>
+<p class="text-slate-600 dark:text-slate-400 text-base">Translating designs into responsive, accessible, and performant frontend code.</p>
+</div>
+</div>
+<div class="glass-card rounded-2xl p-10 flex flex-col items-center text-center gap-6 relative z-10 group hover:-translate-y-4 transition-transform duration-500 delay-200 border border-white/40 dark:border-primary/20">
+<div class="w-24 h-24 rounded-full bg-white dark:bg-[#0b0c10] border-2 border-primary flex items-center justify-center neon-glow group-hover:bg-primary/10 dark:group-hover:bg-primary/20 transition-colors">
+<span class="material-symbols-outlined text-4xl text-primary drop-shadow-[0_0_4px_rgba(13,204,242,0.4)] dark:drop-shadow-[0_0_8px_rgba(13,204,242,0.8)]">rocket_launch</span>
+</div>
+<div>
+<h3 class="font-serif text-2xl font-bold text-text-primary-light dark:text-slate-100 mb-3">3. Deploy</h3>
+<p class="text-slate-600 dark:text-slate-400 text-base">Testing, optimization, and seamless deployment to production environments.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="section-slide px-4 md:px-10 lg:px-20 xl:px-40 relative" id="work">
+<div class="w-full max-w-7xl flex flex-col gap-10">
+<div class="flex flex-col gap-4 text-center">
+<h2 class="font-serif text-4xl md:text-5xl font-bold leading-tight tracking-[-0.015em] text-text-primary-light dark:text-white">Featured Projects</h2>
+<p class="text-slate-600 dark:text-slate-400 text-lg md:text-xl">A selection of my recent interactive work.</p>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-10">
+<div class="glass-card rounded-2xl p-8 group flex flex-col gap-6 cursor-pointer border border-white/40 dark:border-primary/20 hover:border-primary/50 transition-all duration-300">
+<div class="w-full bg-center bg-no-repeat aspect-[16/10] bg-cover rounded-xl overflow-hidden relative border border-slate-200 dark:border-primary/20" data-alt="Data visualization dashboard mockup" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAHi0JWsuerK9paQFLDzYQTUXNaPrhVXRVOIOUO6Cfdv1k0FKqqpH3s_JsZcnPf079MVl0nuv6jlayyUdloRwomcR43aeEpR5sJV2idQUQCdmF6uhI_PfEK3ZqfDizDUoaexg2Ep4482bLb32aTA5XE10NQrMhHv4bw0v2vFikbAc_5enrRydoB22ybQAG4N902eKIHXWG6dtJTfQ1fz39_7dxgmNNXAgR4F-BNsPHePMixiScFjjv0dMC7J9NbK4BrGLWpzSezh0s");'>
+<div class="absolute inset-0 bg-gradient-to-t from-white/60 dark:from-[#0b0c10] to-transparent opacity-60"></div>
+<div class="absolute inset-0 bg-white/40 dark:bg-[#0b0c10]/40 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center justify-center backdrop-blur-sm gap-4">
+<span class="material-symbols-outlined text-5xl text-text-primary-light dark:text-white opacity-80">play_circle</span>
+</div>
+</div>
+<div class="flex justify-between items-end">
+<div>
+<p class="font-serif text-2xl font-bold leading-normal text-text-primary-light dark:text-slate-100 group-hover:text-primary transition-colors">E-commerce Redesign</p>
+<p class="text-secondary text-sm md:text-base font-medium mt-2">UI/UX Design • Interactive Prototype</p>
+</div>
+<button class="magnetic-btn px-5 py-3 bg-primary/10 border border-primary text-primary rounded-lg text-sm font-bold hover:bg-primary hover:text-white transition-colors">
+                            Interactive Demo
+                        </button>
+</div>
+</div>
+<div class="glass-card rounded-2xl p-8 group flex flex-col gap-6 cursor-pointer border border-white/40 dark:border-primary/20 hover:border-secondary/50 transition-all duration-300">
+<div class="w-full bg-center bg-no-repeat aspect-[16/10] bg-cover rounded-xl overflow-hidden relative border border-slate-200 dark:border-secondary/20" data-alt="Financial analytics dashboard mockup" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDnTwjD2tb3BJ3Etm3v5bo7on0n_Pd-NITFIIlPHF87jAZD5gV9t8aJjMx7-QfRGxpj0hhnuZw56joEBeD28qlwuVnB4pOWBfqv6wd9FzC98Ew3gvDu2pKnBUnkh69dR37umTBt71hn813rb5rJ8IfM4rJRZMpEyId-gasauTY0r_fZrc09A6-Ywfoyi7yXlC54RyzgQgEAV2XNCUgvyXFfoUfid0XIFZD0PZhLyuWQcxNCy5Q-ulVr56M5WG4n8AA-km5SY-i-PvY");'>
+<div class="absolute inset-0 bg-gradient-to-t from-white/60 dark:from-[#0b0c10] to-transparent opacity-60"></div>
+<div class="absolute inset-0 bg-white/40 dark:bg-[#0b0c10]/40 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center justify-center backdrop-blur-sm gap-4">
+<span class="material-symbols-outlined text-5xl text-text-primary-light dark:text-white opacity-80">play_circle</span>
+</div>
+</div>
+<div class="flex justify-between items-end">
+<div>
+<p class="font-serif text-2xl font-bold leading-normal text-text-primary-light dark:text-slate-100 group-hover:text-secondary transition-colors">Fintech Dashboard</p>
+<p class="text-primary text-sm md:text-base font-medium mt-2">Web Dev • React &amp; Tailwind</p>
+</div>
+<button class="magnetic-btn px-5 py-3 bg-secondary/10 border border-secondary text-secondary rounded-lg text-sm font-bold hover:bg-secondary hover:text-white transition-colors">
+                            Interactive Demo
+                        </button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="section-slide px-4 md:px-10 lg:px-20 xl:px-40 relative" id="case-study">
+<div class="w-full max-w-7xl glass-card rounded-3xl overflow-hidden flex flex-col lg:flex-row border border-white/40 dark:border-primary/30 relative h-auto md:h-[60vh]">
+<div class="absolute top-0 right-0 w-64 h-64 bg-primary/5 dark:bg-primary/10 rounded-full blur-[80px] -z-10"></div>
+<div class="lg:w-1/2 p-10 lg:p-16 flex flex-col justify-center gap-6">
+<span class="text-secondary font-bold tracking-widest uppercase text-sm md:text-base">Deep Dive Case Study</span>
+<h2 class="font-serif text-4xl md:text-5xl font-black text-text-primary-light dark:text-white leading-tight">Neonize Design System</h2>
+<p class="text-slate-700 dark:text-slate-300 text-lg md:text-xl leading-relaxed">
+                    A comprehensive design system built from the ground up to support a suite of cyber-security applications. Featuring a robust component library, dark-mode first approach, and extensive documentation.
+                </p>
+<div class="mt-6">
+<a class="magnetic-btn inline-flex items-center gap-3 px-8 py-4 bg-text-primary-light dark:bg-white text-white dark:text-background-dark rounded-full font-bold text-lg hover:shadow-lg dark:hover:shadow-[0_0_20px_rgba(255,255,255,0.4)] transition-all cursor-pointer" href="#">
+<span>Read Full Study</span>
+<span class="material-symbols-outlined">arrow_forward</span>
+</a>
+</div>
+</div>
+<div class="lg:w-1/2 bg-white/50 dark:bg-[#12141c] relative min-h-[300px] lg:min-h-full bg-cover bg-center" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAHi0JWsuerK9paQFLDzYQTUXNaPrhVXRVOIOUO6Cfdv1k0FKqqpH3s_JsZcnPf079MVl0nuv6jlayyUdloRwomcR43aeEpR5sJV2idQUQCdmF6uhI_PfEK3ZqfDizDUoaexg2Ep4482bLb32aTA5XE10NQrMhHv4bw0v2vFikbAc_5enrRydoB22ybQAG4N902eKIHXWG6dtJTfQ1fz39_7dxgmNNXAgR4F-BNsPHePMixiScFjjv0dMC7J9NbK4BrGLWpzSezh0s');">
+<div class="absolute inset-0 bg-gradient-to-r from-[rgba(255,255,255,0.8)] dark:from-[rgba(11,12,16,0.8)] to-transparent lg:block hidden"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-[rgba(255,255,255,0.8)] dark:from-[rgba(11,12,16,0.8)] to-transparent block lg:hidden"></div>
+</div>
+</div>
+</section>
+<section class="section-slide px-4 md:px-10 lg:px-20 xl:px-40 relative" id="tech-stack">
+<div class="w-full max-w-6xl flex flex-col items-center gap-12 text-center">
+<div class="flex flex-col gap-4">
+<h2 class="font-serif text-4xl md:text-5xl font-bold leading-tight text-text-primary-light dark:text-white">
+                    Tech Stack
+                </h2>
+<p class="text-slate-600 dark:text-slate-400 text-lg md:text-xl">Tools of the trade.</p>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-6 w-full">
+<div class="glass-card border border-white/40 dark:border-primary/20 rounded-xl p-8 flex flex-col items-center justify-center gap-4 hover:border-primary transition-all duration-300 hover:shadow-md dark:hover:shadow-[0_0_20px_rgba(13,204,242,0.3)] group cursor-pointer">
+<span class="material-symbols-outlined text-5xl text-slate-500 dark:text-slate-500 group-hover:text-primary transition-colors">html</span>
+<span class="font-medium text-slate-700 dark:text-slate-300 group-hover:text-text-primary-light dark:group-hover:text-white">HTML5</span>
+</div>
+<div class="glass-card border border-white/40 dark:border-primary/20 rounded-xl p-8 flex flex-col items-center justify-center gap-4 hover:border-primary transition-all duration-300 hover:shadow-md dark:hover:shadow-[0_0_20px_rgba(13,204,242,0.3)] group cursor-pointer">
+<span class="material-symbols-outlined text-5xl text-slate-500 dark:text-slate-500 group-hover:text-primary transition-colors">css</span>
+<span class="font-medium text-slate-700 dark:text-slate-300 group-hover:text-text-primary-light dark:group-hover:text-white">CSS3 / Tailwind</span>
+</div>
+<div class="glass-card border border-white/40 dark:border-primary/20 rounded-xl p-8 flex flex-col items-center justify-center gap-4 hover:border-secondary transition-all duration-300 hover:shadow-md dark:hover:shadow-[0_0_20px_rgba(236,72,153,0.3)] group cursor-pointer">
+<span class="material-symbols-outlined text-5xl text-slate-500 dark:text-slate-500 group-hover:text-secondary transition-colors">javascript</span>
+<span class="font-medium text-slate-700 dark:text-slate-300 group-hover:text-text-primary-light dark:group-hover:text-white">JavaScript</span>
+</div>
+<div class="glass-card border border-white/40 dark:border-primary/20 rounded-xl p-8 flex flex-col items-center justify-center gap-4 hover:border-primary transition-all duration-300 hover:shadow-md dark:hover:shadow-[0_0_20px_rgba(13,204,242,0.3)] group cursor-pointer">
+<span class="material-symbols-outlined text-5xl text-slate-500 dark:text-slate-500 group-hover:text-primary transition-colors">brush</span>
+<span class="font-medium text-slate-700 dark:text-slate-300 group-hover:text-text-primary-light dark:group-hover:text-white">Figma</span>
+</div>
+<div class="glass-card border border-white/40 dark:border-primary/20 rounded-xl p-8 flex flex-col items-center justify-center gap-4 hover:border-primary transition-all duration-300 hover:shadow-md dark:hover:shadow-[0_0_20px_rgba(13,204,242,0.3)] group cursor-pointer">
+<span class="material-symbols-outlined text-5xl text-slate-500 dark:text-slate-500 group-hover:text-primary transition-colors">terminal</span>
+<span class="font-medium text-slate-700 dark:text-slate-300 group-hover:text-text-primary-light dark:group-hover:text-white">Git</span>
+</div>
+<div class="glass-card border border-white/40 dark:border-primary/20 rounded-xl p-8 flex flex-col items-center justify-center gap-4 hover:border-secondary transition-all duration-300 hover:shadow-md dark:hover:shadow-[0_0_20px_rgba(236,72,153,0.3)] group cursor-pointer">
+<span class="material-symbols-outlined text-5xl text-slate-500 dark:text-slate-500 group-hover:text-secondary transition-colors">animation</span>
+<span class="font-medium text-slate-700 dark:text-slate-300 group-hover:text-text-primary-light dark:group-hover:text-white">Framer Motion</span>
+</div>
+<div class="glass-card border border-white/40 dark:border-primary/20 rounded-xl p-8 flex flex-col items-center justify-center gap-4 hover:border-primary transition-all duration-300 hover:shadow-md dark:hover:shadow-[0_0_20px_rgba(13,204,242,0.3)] group cursor-pointer">
+<span class="material-symbols-outlined text-5xl text-slate-500 dark:text-slate-500 group-hover:text-primary transition-colors">data_object</span>
+<span class="font-medium text-slate-700 dark:text-slate-300 group-hover:text-text-primary-light dark:group-hover:text-white">React</span>
+</div>
+<div class="glass-card border border-white/40 dark:border-primary/20 rounded-xl p-8 flex flex-col items-center justify-center gap-4 hover:border-secondary transition-all duration-300 hover:shadow-md dark:hover:shadow-[0_0_20px_rgba(236,72,153,0.3)] group cursor-pointer">
+<span class="material-symbols-outlined text-5xl text-slate-500 dark:text-slate-500 group-hover:text-secondary transition-colors">view_in_ar</span>
+<span class="font-medium text-slate-700 dark:text-slate-300 group-hover:text-text-primary-light dark:group-hover:text-white">Three.js</span>
+</div>
+</div>
+</div>
+</section>
+<section class="section-slide px-4 md:px-10 lg:px-20 xl:px-40 relative pb-20" id="contact">
+<div class="flex flex-col items-center justify-center p-16 md:p-24 gap-10 text-center glass-card text-text-primary-light dark:text-slate-100 rounded-[3rem] w-full max-w-5xl border border-white/40 dark:border-primary/40 neon-border shadow-md dark:shadow-[0_0_40px_rgba(13,204,242,0.15)] relative overflow-hidden">
+<div class="absolute inset-0 bg-gradient-to-t from-primary/5 dark:from-primary/10 to-transparent pointer-events-none"></div>
+<div class="absolute -top-24 -right-24 w-64 h-64 bg-secondary/10 dark:bg-secondary/20 rounded-full blur-[80px]"></div>
+<div class="absolute -bottom-24 -left-24 w-64 h-64 bg-primary/10 dark:bg-primary/20 rounded-full blur-[80px]"></div>
+<h2 class="font-serif text-5xl md:text-6xl lg:text-7xl font-black leading-tight max-w-3xl text-text-primary-light dark:text-white relative z-10">
+                Let's Build Something Amazing.
+            </h2>
+<p class="text-xl md:text-2xl text-slate-700 dark:text-slate-300 max-w-2xl relative z-10">
+                I'm currently available for freelance projects and open to full-time opportunities.
+            </p>
+<div class="mt-8 relative z-10">
+<a class="magnetic-btn inline-block font-sans text-3xl md:text-5xl font-bold text-text-primary-light dark:text-white hover:text-primary transition-colors border-b-4 border-secondary hover:border-primary pb-2 drop-shadow-sm dark:drop-shadow-[0_0_15px_rgba(236,72,153,0.6)]" href="mailto:hello@example.com">
+                    hello@example.com
+                </a>
+</div>
+<div class="flex gap-6 mt-12 relative z-10">
+<a class="magnetic-btn w-16 h-16 rounded-full glass-card border border-white/40 flex items-center justify-center hover:bg-primary/10 dark:hover:bg-primary/20 hover:border-primary transition-all text-slate-700 dark:text-white shadow-sm" href="#">
+<span class="material-symbols-outlined text-3xl">language</span>
+</a>
+<a class="magnetic-btn w-16 h-16 rounded-full glass-card border border-white/40 flex items-center justify-center hover:bg-secondary/10 dark:hover:bg-secondary/20 hover:border-secondary transition-all text-slate-700 dark:text-white shadow-sm" href="#">
+<span class="material-symbols-outlined text-3xl">code_blocks</span>
+</a>
+</div>
+</div>
+</section>
+<footer class="w-full border-t border-slate-200 dark:border-primary/30 py-10 px-6 md:px-10 lg:px-20 xl:px-40 flex flex-col md:flex-row justify-between items-center gap-6 text-slate-600 dark:text-slate-400 z-50 transition-colors duration-300 snap-end">
+<p class="text-sm font-medium">© 2024 [Nama]. All rights reserved.</p>
+<div class="flex items-center gap-6">
+<a class="text-sm font-bold hover:text-primary transition-colors uppercase tracking-wider" href="#">GitHub</a>
+<a class="text-sm font-bold hover:text-secondary transition-colors uppercase tracking-wider" href="#">LinkedIn</a>
+<a class="text-sm font-bold hover:text-primary transition-colors uppercase tracking-wider" href="#">Instagram</a>
+</div>
+</footer>
+</main>
+<a class="fixed bottom-10 right-10 z-[100] w-14 h-14 rounded-full glass-card flex items-center justify-center text-primary border border-primary/30 shadow-[0_0_15px_rgba(13,204,242,0.3)] hover:bg-primary hover:text-white transition-all duration-300 animate-bounce cursor-pointer" href="#hero">
+<span class="material-symbols-outlined text-2xl">arrow_upward</span>
+</a>
+</body></html>
