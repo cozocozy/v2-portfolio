@@ -12,7 +12,7 @@ export default function Home() {
   return (
     <>
       {/* Animated gradient background */}
-      <div className="fixed inset-0 z-[-1] bg-gradient-to-br from-[#e8e4db] via-[#f4f1ea] to-[#dfdcd5] dark:from-[#1a0b2e] dark:via-[#0b0c10] dark:to-[#0a192f] animate-gradient-xy transition-colors duration-300" />
+      <div className="fixed inset-0 z-[-1] bg-linear-to-br from-blue-50 via-bg-light to-sky-100 dark:from-slate-900 dark:via-bg-dark dark:to-blue-950 animate-gradient-xy transition-colors duration-300" />
 
       {/* Decorative blurs */}
       <div className="fixed top-20 left-10 w-64 h-64 bg-secondary-brand/10 dark:bg-secondary-brand/20 rounded-full blur-[100px] -z-10 pointer-events-none" />
@@ -22,7 +22,7 @@ export default function Home() {
 
       <main
         id="main-scroll"
-        className="relative w-full h-screen overflow-y-auto snap-y snap-mandatory scroll-smooth"
+        className="relative w-full"
       >
         <HeroSection />
         <AboutSection />
