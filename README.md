@@ -1,4 +1,3 @@
-
 # Professional Portfolio Website
 
 This is a modern, professional portfolio website built with Next.js, React, and Tailwind CSS. It features a clean layout, smooth scrolling, dark/light mode, and beautiful UI components.

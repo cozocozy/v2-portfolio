@@ -12,13 +12,13 @@ html {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: "Inter", sans-serif;
-  --font-serif: "Playfair Display", serif;
+  --font-serif: "Outfit", sans-serif;
 
-  --color-primary-brand: #23272f;
-  --color-secondary-brand: #3a3f4a;
-  --color-bg-light: #f4f1ea;
-  --color-bg-dark: #0b0c10;
-  --color-text-primary-light: #1e293b;
+  --color-primary-brand: #3b82f6;
+  --color-secondary-brand: #0ea5e9;
+  --color-bg-light: #f0f9ff;
+  --color-bg-dark: #020617;
+  --color-text-primary-light: #0f172a;
 
   --color-card: var(--card);
   --color-card-foreground: var(--card-foreground);
@@ -109,12 +109,15 @@ html {
     @apply border-border outline-ring/50;
   }
   body {
-    @apply bg-bg-light text-slate-800;
-    color: var(--color-text-primary-light, #1e293b);
+    @apply bg-bg-light text-slate-800 tracking-tight;
+    color: var(--color-text-primary-light, #0f172a);
   }
   .dark body {
-    @apply bg-bg-dark text-slate-100;
-    color: var(--color-text-primary-dark, #f4f1ea);
+    @apply bg-bg-dark text-slate-300 tracking-tight;
+    color: var(--color-text-primary-dark, #f8fafc);
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply tracking-tighter;
   }
   html {
     scroll-behavior: smooth;
@@ -132,46 +135,46 @@ html {
       0 2px 4px -1px rgba(0, 0, 0, 0.03);
   }
   .dark .glass-card {
-    background: rgba(11, 12, 16, 0.4);
-    border: 1px solid rgba(13, 204, 242, 0.2);
+    background: rgba(2, 6, 23, 0.4);
+    border: 1px solid rgba(14, 165, 233, 0.2);
     box-shadow: none;
   }
 
   .neon-glow {
     box-shadow:
-      0 0 10px rgba(35, 39, 47, 0.3),
-      0 0 20px rgba(35, 39, 47, 0.15);
+      0 0 10px rgba(59, 130, 246, 0.3),
+      0 0 20px rgba(59, 130, 246, 0.15);
   }
   .dark .neon-glow {
     box-shadow:
-      0 0 10px rgba(35, 39, 47, 0.5),
-      0 0 20px rgba(35, 39, 47, 0.3);
+      0 0 10px rgba(59, 130, 246, 0.5),
+      0 0 20px rgba(59, 130, 246, 0.3);
   }
 
   .neon-glow-primary {
     box-shadow:
-      0 0 15px rgba(58, 63, 74, 0.4),
-      0 0 30px rgba(58, 63, 74, 0.2);
+      0 0 15px rgba(14, 165, 233, 0.4),
+      0 0 30px rgba(14, 165, 233, 0.2);
   }
   .dark .neon-glow-primary {
     box-shadow:
-      0 0 15px rgba(58, 63, 74, 0.6),
-      0 0 30px rgba(58, 63, 74, 0.4);
+      0 0 15px rgba(14, 165, 233, 0.6),
+      0 0 30px rgba(14, 165, 233, 0.4);
   }
 
   .neon-border {
     box-shadow:
-      0 0 5px rgba(35, 39, 47, 0.2) inset,
-      0 0 5px rgba(35, 39, 47, 0.2);
+      0 0 5px rgba(59, 130, 246, 0.2) inset,
+      0 0 5px rgba(59, 130, 246, 0.2);
   }
   .dark .neon-border {
     box-shadow:
-      0 0 5px rgba(35, 39, 47, 0.4) inset,
-      0 0 5px rgba(35, 39, 47, 0.4);
+      0 0 5px rgba(59, 130, 246, 0.4) inset,
+      0 0 5px rgba(59, 130, 246, 0.4);
   }
 
   .magnetic-btn {
-    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
   }
   .magnetic-btn:hover {
     transform: scale(1.05) translateY(-2px);
@@ -179,7 +182,7 @@ html {
 
   .section-slide {
     min-height: 100vh;
-    scroll-snap-align: start;
+    scroll-snap-align: center;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -188,5 +191,12 @@ html {
 
   .animate-gradient-xy {
     animation: gradient-xy 15s ease infinite;
+  }
+
+  .swiper-custom-bullet {
+    @apply w-2.5 h-2.5 rounded-full bg-slate-300 dark:bg-slate-600 opacity-50 cursor-pointer transition-all duration-300 inline-block;
+  }
+  .swiper-custom-bullet-active {
+    @apply w-8 bg-sky-500 dark:bg-sky-400 opacity-100;
   }
 }
